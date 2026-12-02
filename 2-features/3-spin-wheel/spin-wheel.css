@@ -1,0 +1,428 @@
+/* ==========================================================================
+   ATLASSIO WEB TOOLS — SPIN WHEEL UI & UX STYLES
+   ========================================================================== */
+body.sw-body-lock {
+  overflow: hidden !important;
+}
+
+#view-spin-wheel {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 16px 16px 44px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #0F172A;
+  box-sizing: border-box;
+}
+
+#view-spin-wheel *,
+#view-spin-wheel *::before,
+#view-spin-wheel *::after {
+  box-sizing: border-box;
+}
+
+#view-spin-wheel > h2 {
+  text-align: center;
+  margin: 0 0 18px;
+  font-size: 24px;
+  font-weight: 800;
+  color: #0F172A;
+  letter-spacing: -0.02em;
+}
+
+.sw-wheel-stage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 20px;
+  width: 100%;
+  overflow: visible;
+}
+
+.sw-wheel-assembly {
+  position: relative;
+  display: inline-flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+}
+
+.sw-wheel-frame {
+  position: relative;
+  width: 340px;
+  height: 340px;
+  flex: 0 0 340px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#sw-canvas {
+  display: block;
+  width: 340px;
+  height: 340px;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+#sw-spin-btn {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 68px;
+  height: 68px;
+  padding: 0;
+  border-radius: 9999px;
+  border: 3px solid #1E293B;
+  background: #FFFFFF;
+  color: #0F172A;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
+  transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+  z-index: 10;
+}
+
+#sw-spin-btn:hover:not(:disabled) {
+  transform: translate(-50%, -50%) scale(1.04);
+  background: #F8FAFC;
+}
+
+#sw-spin-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+#sw-pointer {
+  flex-shrink: 0;
+  align-self: center;
+  color: #FACC15;
+  font-size: 28px;
+  line-height: 1;
+  margin-left: -25px;
+  text-shadow: 0 2px 6px rgba(15, 23, 42, 0.85);
+  pointer-events: none;
+  z-index: 11;
+}
+
+.sw-panel {
+  max-width: 480px;
+  margin: 0 auto;
+  background: #F8FAFC;
+  border: 1px solid #CBD5E1;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+}
+
+.sw-top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: #FFFFFF;
+  border-bottom: 1px solid #E2E8F0;
+  font-size: 13px;
+  color: #1E293B;
+}
+
+#sw-remaining {
+  margin: 0;
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.sw-remove-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #475569;
+}
+
+#sw-remove-toggle {
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid #CBD5E1;
+  background: #EFF6FF;
+  color: #1D4ED8;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.sw-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 16px;
+  background: #F1F5F9;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.sw-input-wrap {
+  padding: 14px 16px;
+  background: #FFFFFF;
+}
+
+.sw-input-wrap label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+}
+
+#sw-names {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #CBD5E1;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #0F172A;
+  background: #F8FAFC;
+  resize: vertical;
+}
+
+#sw-names:focus {
+  outline: none;
+  background: #FFFFFF;
+  border-color: #2563EB;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.sw-bottom-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 8px;
+  padding: 12px 16px;
+  background: #F1F5F9;
+  border-top: 1px solid #E2E8F0;
+}
+
+#view-spin-wheel button:not(#sw-spin-btn) {
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 6px;
+  border: 1px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #1E293B;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
+}
+
+#view-spin-wheel button:not(#sw-spin-btn):hover:not(:disabled) {
+  background: #F8FAFC;
+  border-color: #94A3B8;
+}
+
+#view-spin-wheel button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+#view-spin-wheel button[hidden] {
+  display: none !important;
+}
+
+#sw-undo-btn,
+#sw-restart-btn,
+#sw-copy-btn,
+#sw-dedup-btn {
+  padding: 7px 12px;
+}
+
+#sw-fullscreen-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 32px;
+  padding: 0;
+}
+
+#sw-fullscreen-btn svg,
+#sw-exit-fullscreen-btn svg {
+  display: block;
+}
+
+#sw-fullscreen-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+#sw-reset-btn {
+  padding: 8px 12px;
+  border-color: #FECACA !important;
+  background: #FEF2F2 !important;
+  color: #B91C1C !important;
+}
+
+.sw-feedback-wrap {
+  padding: 12px 16px;
+  background: #FFFFFF;
+  border-top: 1px solid #E2E8F0;
+  font-size: 13px;
+}
+
+#sw-status {
+  margin: 0;
+  color: #334155;
+  line-height: 1.45;
+}
+
+#sw-dedup-action-wrap {
+  margin: 10px 0 12px;
+}
+
+#sw-winner-box {
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  background: #FEFCE8;
+  border: 1px solid #FDE047;
+  color: #854D0E;
+}
+
+#sw-history {
+  color: #1E293B;
+}
+
+.sw-history-list {
+  margin: 6px 0 0;
+  padding-left: 20px;
+}
+
+.sw-history-item {
+  margin-bottom: 4px;
+}
+
+/* Tombol ikon keluar layar penuh di pojok kanan atas */
+#sw-exit-fullscreen-btn {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 10000;
+  width: 32px;
+  height: 32px;
+  padding: 0 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px !important;
+  background: rgba(15, 23, 42, 0.78) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+}
+
+#sw-exit-fullscreen-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+#sw-exit-fullscreen-btn:hover {
+  background: rgba(30, 41, 59, 0.95) !important;
+  transform: scale(1.05);
+}
+
+/* Mode Layar Penuh Roda Saja */
+#view-spin-wheel.sw-wheel-only-mode {
+  position: fixed;
+  inset: 0;
+  z-index: 9995;
+  max-width: none;
+  width: 100vw;
+  height: 100dvh;
+  margin: 0;
+  padding: 20px;
+  background: radial-gradient(circle at center, #1E293B 0%, #0F172A 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+#view-spin-wheel.sw-wheel-only-mode > h2,
+#view-spin-wheel.sw-wheel-only-mode .sw-panel {
+  display: none !important;
+}
+
+#view-spin-wheel.sw-wheel-only-mode .sw-wheel-stage {
+  margin: 0;
+  width: auto;
+  height: auto;
+}
+
+#view-spin-wheel.sw-wheel-only-mode .sw-wheel-assembly {
+  transform: scale(min(1.62, calc(76vmin / 340px)));
+  transform-origin: center center;
+}
+
+@keyframes sw-win-alert-pulse {
+  0%, 100% {
+    border-color: #DC2626;
+    background-color: #FEF2F2;
+  }
+  50% {
+    border-color: #F87171;
+    background-color: #FEE2E2;
+  }
+}
+
+.sw-dup-alert-box {
+  border: 2px solid #DC2626;
+  border-radius: 8px;
+  padding: 10px 12px;
+  animation: sw-win-alert-pulse 0.85s ease-in-out infinite;
+}
+
+.sw-dup-secondary-warn {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border: 2px solid #DC2626;
+  border-radius: 6px;
+  color: #B91C1C;
+  font-weight: 700;
+  animation: sw-win-alert-pulse 0.85s ease-in-out infinite;
+}
+
+@media (max-width: 420px) {
+  .sw-wheel-frame,
+  #sw-canvas {
+    width: 280px;
+    height: 280px;
+    flex-basis: 280px;
+  }
+
+  #sw-spin-btn {
+    width: 60px;
+    height: 60px;
+    font-size: 10px;
+    line-height: 1;
+    letter-spacing: 0.15px;
+  }
+
+  #view-spin-wheel.sw-wheel-only-mode .sw-wheel-assembly {
+    transform: scale(min(1.18, calc(76vmin / 280px)));
+  }
+}

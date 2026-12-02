@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <meta name="theme-color" content="#edf3ff" />
+  <meta name="description" content="Atlassio Web Tools - Kumpulan alat digital dari Atlassio Technology." />
+
+  <title>Atlassio Web Tools — ATLASSIO TECHNOLOGY</title>
+
+  <!-- Core & Print Stylesheets -->
+  <link rel="stylesheet" href="1-src/1-core/style.css" />
+  <link rel="stylesheet" href="1-src/1-core/print.css" />
+
+  <!-- Feature Stylesheets -->
+  <link rel="stylesheet" href="2-features/2-auto-pick/auto-pick.css" />
+  <link rel="stylesheet" href="2-features/3-spin-wheel/spin-wheel.css" />
+  <link rel="stylesheet" href="2-features/4-converter/converter.css" />
+
+  <!-- ExcelJS -->
+  <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-left">
+      <div class="brand-block">
+        <h1>Atlassio Web Tools</h1>
+        <p>ATLASSIO TECHNOLOGY</p>
+      </div>
+
+      <!-- Navigasi halaman fitur -->
+      <div id="feature-topbar" hidden>
+        <button type="button" data-nav-target="dashboard">
+          Dashboard
+        </button>
+      </div>
+    </div>
+
+    <!-- Tombol headset Lapor Bug & Saran + Toggle Tema -->
+    <div class="header-actions">
+      <button
+        type="button"
+        id="btn-feedback-open"
+        class="header-icon-btn"
+        aria-label="Lapor Bug dan Saran"
+        title="Lapor Bug &amp; Saran"
+      >
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 14v-2a9 9 0 0 1 18 0v2"></path>
+          <rect x="2" y="13" width="4" height="7" rx="2"></rect>
+          <rect x="18" y="13" width="4" height="7" rx="2"></rect>
+          <path d="M20 20a2 2 0 0 1-2 2h-4"></path>
+        </svg>
+        <span class="header-btn-label">Lapor Bug &amp; Saran</span>
+      </button>
+
+      <button
+        type="button"
+        id="btn-theme-toggle"
+        class="header-icon-btn"
+        aria-label="Ganti Mode Terang atau Gelap"
+        title="Ganti Mode Terang / Gelap"
+      >
+        <span id="theme-icon" aria-hidden="true">🌙</span>
+        <span id="theme-label" class="header-btn-label">Dark</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="app-main">
+
+    <!-- DASHBOARD -->
+    <section id="view-dashboard" hidden>
+      <div class="hero-banner">
+        <span class="hero-tag">Welcome Back!</span>
+        <h2>Welcome to <span>Atlassio Web Tools</span></h2>
+        <p>Your all-in-one technology toolkit. Pilih fitur yang ingin digunakan:</p>
+      </div>
+
+      <div class="dashboard-cards">
+        <button type="button" class="dash-card dash-card-blue" data-nav-target="random-group">
+          <span class="dash-card-title">Random Group</span>
+          <span class="dash-card-desc">Bagi kelompok dengan acak dan adil.</span>
+          <span class="dash-card-arrow" aria-hidden="true">→</span>
+        </button>
+
+        <button type="button" class="dash-card dash-card-purple" data-nav-target="auto-pick">
+          <span class="dash-card-title">Auto Pick</span>
+          <span class="dash-card-desc">Pilih secara otomatis dengan presisi.</span>
+          <span class="dash-card-arrow" aria-hidden="true">→</span>
+        </button>
+
+        <button type="button" class="dash-card dash-card-indigo" data-nav-target="spin-wheel">
+          <span class="dash-card-title">Spin Wheel</span>
+          <span class="dash-card-desc">Putar roda keberuntungan dengan mudah.</span>
+          <span class="dash-card-arrow" aria-hidden="true">→</span>
+        </button>
+
+        <button type="button" class="dash-card dash-card-green" data-nav-target="converter">
+          <span class="dash-card-title">Kalkulator Konversi</span>
+          <span class="dash-card-desc">Konversi satuan dan hitung dengan cepat.</span>
+          <span class="dash-card-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+
+      <!-- BAR INFO UPDATE WEB DI BAGIAN BAWAH -->
+      <div id="dash-update-bar" class="dash-update-bar" role="region" aria-label="Info Update Web">
+        <div class="dash-update-text">
+          <span class="dash-update-badge" id="dash-update-badge">Update</span>
+          <strong id="dash-update-title">Dapatkan update terbaru seputar Atlassio!</strong>
+          <span id="dash-update-desc">Penyelarasan tampilan dashboard, Light/Dark mode, dan persiapan UI fitur.</span>
+        </div>
+        <span class="dash-update-meta" id="dash-update-version">ATLASSIO TECHNOLOGY</span>
+      </div>
+    </section>
+
+    <!-- RANDOM GROUP -->
+    <section id="view-random-group" hidden>
+
+      <h2>Random Group</h2>
+
+      <div>
+        <label for="rg-names">
+          Daftar Nama (satu nama per baris atau pisahkan dengan koma)
+        </label>
+        <br />
+
+        <textarea
+          id="rg-names"
+          rows="6"
+          cols="40"
+          placeholder="amel&#10;andre&#10;iqbal&#10;iki&#10;dewo&#10;kaput"
+        ></textarea>
+      </div>
+
+      <div>
+        <label for="rg-mode">Mode Pembagian</label>
+
+        <select id="rg-mode">
+          <option value="group-count">
+            Berdasarkan Jumlah Kelompok
+          </option>
+
+          <option value="per-group">
+            Berdasarkan Jumlah Anggota per Kelompok
+          </option>
+        </select>
+      </div>
+
+      <div>
+        <label for="rg-size">Nilai Jumlah</label>
+
+        <input
+          id="rg-size"
+          type="number"
+          min="1"
+          value="2"
+        />
+      </div>
+
+      <!-- Ketua dan Wakil -->
+      <div>
+        <span>Sistem Ketua / Wakil:</span>
+
+        <button
+          type="button"
+          id="rg-leader-toggle"
+          aria-pressed="false"
+        >
+          OFF
+        </button>
+
+        <div id="rg-leader-options" hidden>
+          <label for="rg-leader-count">
+            Jumlah Ketua / Wakil
+          </label>
+
+          <select id="rg-leader-count">
+            <option value="1">1 (Ketua saja)</option>
+            <option value="2">2 (Ketua &amp; Wakil)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Tombol kontrol -->
+      <div>
+
+        <button type="button" id="rg-generate-btn">
+          Acak Kelompok
+        </button>
+
+        <button type="button" id="rg-simulate-btn">
+          Simulasi
+        </button>
+
+        <button
+          type="button"
+          id="rg-dedup-btn"
+          disabled
+        >
+          Hapus Nama Duplikat
+        </button>
+
+        <button
+          type="button"
+          id="rg-copy-btn"
+          hidden
+        >
+          Salin Hasil
+        </button>
+
+        <button
+          type="button"
+          id="rg-export-excel-btn"
+          hidden
+        >
+          Download Excel (.xlsx)
+        </button>
+
+        <!-- TOMBOL CETAK -->
+        <button
+          type="button"
+          id="rg-print-btn"
+          hidden
+        >
+          Cetak Hasil
+        </button>
+
+        <button type="button" id="rg-clear-btn">
+          Bersihkan
+        </button>
+
+      </div>
+
+      <p id="rg-status" role="status"></p>
+
+      <!-- HASIL PENGACAKAN -->
+      <div id="rg-result"></div>
+
+    </section>
+
+    <!-- Auto Pick -->
+    <section id="view-auto-pick" hidden>
+      <h2>Auto Pick</h2>
+      <div>
+        <label for="ap-names">Daftar Nama (satu nama per baris atau pisahkan dengan koma)</label><br />
+        <textarea id="ap-names" rows="6" cols="40" placeholder="amel&#10;andre&#10;iqbal&#10;iki&#10;dewo&#10;kaput"></textarea>
+      </div>
+      <div>
+        <label for="ap-count">Jumlah Nama per Pengambilan</label>
+        <input id="ap-count" type="number" min="1" value="1" />
+      </div>
+      <p id="ap-remaining">Sisa peserta: 0</p>
+      <div>
+        <button type="button" id="ap-pick-btn">Ambil Nama</button>
+        <button type="button" id="ap-undo-btn" disabled>Undo Putaran Terakhir</button>
+        <button type="button" id="ap-restart-btn" disabled>Mulai Ulang</button>
+        <button type="button" id="ap-dedup-btn" disabled>Hapus Nama Duplikat</button>
+        <button type="button" id="ap-copy-btn" hidden>Salin Hasil</button>
+        <button type="button" id="ap-export-excel-btn" hidden>Download Excel (.xlsx)</button>
+        <button type="button" id="ap-reset-btn">Reset</button>
+        <button type="button" id="ap-print-btn" hidden>Cetak Hasil</button>
+      </div>
+      <p id="ap-status" role="status"></p>
+      <div id="ap-history"></div>
+    </section>
+
+    <!-- Spin Wheel -->
+    <section id="view-spin-wheel" hidden>
+      <h2>Spin Wheel</h2>
+
+      <button
+        type="button"
+        id="sw-exit-fullscreen-btn"
+        title="Keluar Layar Penuh"
+        aria-label="Keluar Layar Penuh"
+        hidden
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="4 14 10 14 10 20"></polyline>
+          <polyline points="20 10 14 10 14 4"></polyline>
+          <line x1="14" y1="10" x2="21" y2="3"></line>
+          <line x1="3" y1="21" x2="10" y2="14"></line>
+        </svg>
+      </button>
+
+      <div class="sw-wheel-stage">
+        <div class="sw-wheel-assembly">
+          <div class="sw-wheel-frame">
+            <canvas id="sw-canvas" width="340" height="340"></canvas>
+            <button id="sw-spin-btn" type="button">START</button>
+          </div>
+          <div id="sw-pointer" aria-hidden="true">◀</div>
+        </div>
+      </div>
+
+      <div class="sw-panel">
+        <div class="sw-top-bar">
+          <p id="sw-remaining">Peserta di roda: 0</p>
+
+          <div class="sw-remove-wrap">
+            <span>Hapus Pemenang dari Roda:</span>
+            <button type="button" id="sw-remove-toggle" aria-pressed="true">ON</button>
+          </div>
+        </div>
+
+        <div class="sw-toolbar">
+          <button type="button" id="sw-undo-btn" disabled>Undo Putaran Terakhir</button>
+          <button
+            type="button"
+            id="sw-fullscreen-btn"
+            title="Layar Penuh"
+            aria-label="Layar Penuh"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <polyline points="9 21 3 21 3 15"></polyline>
+              <line x1="21" y1="3" x2="14" y2="10"></line>
+              <line x1="3" y1="21" x2="10" y2="14"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="sw-input-wrap">
+          <label for="sw-names">
+            Daftar Nama (satu nama per baris atau pisahkan dengan koma)
+          </label>
+          <textarea
+            id="sw-names"
+            rows="7"
+            placeholder="amel&#10;andre&#10;iqbal&#10;iki&#10;dewo&#10;kaput"
+          ></textarea>
+        </div>
+
+        <div class="sw-bottom-actions">
+          <button type="button" id="sw-restart-btn" disabled>Mulai Ulang</button>
+          <button type="button" id="sw-copy-btn" hidden>Salin Hasil</button>
+          <button type="button" id="sw-reset-btn">Reset</button>
+        </div>
+
+        <div class="sw-feedback-wrap">
+          <p id="sw-status" role="status"></p>
+          <div id="sw-dup-warning" hidden></div>
+
+          <div id="sw-dedup-action-wrap">
+            <button type="button" id="sw-dedup-btn" disabled>Hapus Nama Duplikat</button>
+          </div>
+
+          <div id="sw-winner-box" hidden>
+            <strong>Pemenang Terakhir:</strong>
+            <span id="sw-winner-name">-</span>
+          </div>
+
+          <div id="sw-history"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KALKULATOR KONVERSI -->
+    <section id="view-converter" hidden>
+      <h2>Kalkulator Konversi</h2>
+      <p>Pilih kategori konversi di bawah ini:</p>
+
+      <!-- Daftar Pilihan Konversi -->
+      <div id="conv-choice-wrap">
+        <p class="conv-group-label">A. Fisika &amp; Pengukuran Umum</p>
+        <div id="conv-choice-list">
+          <button type="button" data-conv-choice="length">Panjang</button>
+          <button type="button" data-conv-choice="mass">Berat &amp; Massa</button>
+          <button type="button" data-conv-choice="temperature">Suhu</button>
+          <button type="button" data-conv-choice="area">Luas Area</button>
+          <button type="button" data-conv-choice="volume">Volume &amp; Kapasitas</button>
+          <button type="button" data-conv-choice="speed">Kecepatan</button>
+          <button type="button" data-conv-choice="pressure">Tekanan</button>
+          <button type="button" data-conv-choice="energy-power">Energi &amp; Daya</button>
+          <button type="button" data-conv-choice="time">Waktu</button>
+        </div>
+
+        <p class="conv-group-label">B. Dunia Digital, Coding &amp; Desain</p>
+        <div id="conv-choice-list-digital">
+          <button type="button" data-conv-choice="storage">Penyimpanan Data</button>
+          <button type="button" data-conv-choice="net-speed">Kecepatan Internet</button>
+          <button type="button" data-conv-choice="number-base">Sistem Bilangan</button>
+          <button type="button" data-conv-choice="color">Kode Warna</button>
+          <button type="button" data-conv-choice="css-unit">Tipografi &amp; Layar CSS</button>
+          <button type="button" data-conv-choice="code-time">Format Waktu Coding</button>
+        </div>
+
+        <p class="conv-group-label">C. Dapur &amp; Gaya Hidup</p>
+        <div id="conv-choice-list-lifestyle">
+          <button type="button" data-conv-choice="cooking-volume">Takaran Masak (Volume)</button>
+          <button type="button" data-conv-choice="timezone">Zona Waktu</button>
+          <button type="button" data-conv-choice="fuel">Konsumsi BBM</button>
+          <button type="button" data-conv-choice="cooking-mass">Takaran Masak (Vol ↔ Berat)</button>
+        </div>
+
+        <p class="conv-group-label">D. Teknis &amp; Utilitas Tambahan</p>
+        <div id="conv-choice-list-technical">
+          <button type="button" data-conv-choice="angle">Sudut</button>
+          <button type="button" data-conv-choice="frequency">Frekuensi</button>
+          <button type="button" data-conv-choice="calendar-number">Kalender &amp; Angka</button>
+        </div>
+      </div>
+
+      <!-- Wadah Area Konversi di Dalam Pilihan -->
+      <div id="conv-active-panel" hidden>
+        <button type="button" id="conv-back-choices-btn">← Kembali ke Pilihan Konversi</button>
+        <h3 id="conv-active-title"></h3>
+
+        <!-- Form Konversi -->
+        <div id="conv-calc-box">
+          <div>
+            <label for="conv-value-input">Nilai Input</label>
+            <input id="conv-value-input" type="text" value="1" autocomplete="off" />
+          </div>
+
+          <div>
+            <label for="conv-from-input">Dari Satuan (ketik atau pilih)</label>
+            <input id="conv-from-input" type="text" list="conv-unit-datalist" placeholder="Contoh: km, m, cm, mm" autocomplete="off" />
+          </div>
+
+          <div>
+            <button type="button" id="conv-swap-btn" aria-label="Tukar Satuan">⇄ Tukar</button>
+          </div>
+
+          <div>
+            <label for="conv-to-input">Ke Satuan (ketik atau pilih)</label>
+            <input id="conv-to-input" type="text" list="conv-unit-datalist" placeholder="Contoh: m, cm, mm, km" autocomplete="off" />
+          </div>
+
+          <datalist id="conv-unit-datalist"></datalist>
+
+          <p id="conv-status" role="status"></p>
+          <div id="conv-result"></div>
+          <button type="button" id="conv-copy-btn">Copy Hasil</button>
+          <p id="conv-formula"><small></small></p>
+        </div>
+
+        <p id="conv-wip-note" hidden>Mesin konversi untuk kategori ini sedang disiapkan.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- JAVASCRIPT UTAMA & UTILITAS BERSAMA -->
+  <script src="1-src/1-core/common-helpers.js"></script>
+  <script src="1-src/1-core/dashboard.js"></script>
+
+  <!-- FITUR RANDOM GROUP -->
+  <script src="2-features/1-random-group/random-group.js"></script>
+
+  <!-- ATLASSIO UNIVERSAL PRINT SYSTEM -->
+  <script src="2-features/1-random-group/print.js"></script>
+
+  <!-- FITUR AUTO PICK -->
+  <script src="2-features/2-auto-pick/auto-pick.js"></script>
+  <script src="2-features/2-auto-pick/auto-pick-print.js"></script>
+
+  <!-- FITUR SPIN WHEEL -->
+  <script src="2-features/3-spin-wheel/spin-wheel.js"></script>
+
+  <!-- FITUR KALKULATOR KONVERSI -->
+  <script src="2-features/4-converter/converter.js"></script>
+</body>
+</html>
