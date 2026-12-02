@@ -376,40 +376,190 @@
       <div id="conv-choice-wrap">
         <p class="conv-group-label">A. Fisika &amp; Pengukuran Umum</p>
         <div id="conv-choice-list">
-          <button type="button" data-conv-choice="length">Panjang</button>
-          <button type="button" data-conv-choice="mass">Berat &amp; Massa</button>
-          <button type="button" data-conv-choice="temperature">Suhu</button>
-          <button type="button" data-conv-choice="area">Luas Area</button>
-          <button type="button" data-conv-choice="volume">Volume &amp; Kapasitas</button>
-          <button type="button" data-conv-choice="speed">Kecepatan</button>
-          <button type="button" data-conv-choice="pressure">Tekanan</button>
-          <button type="button" data-conv-choice="energy-power">Energi &amp; Daya</button>
-          <button type="button" data-conv-choice="time">Waktu</button>
+          <button type="button" data-conv-choice="length">
+            <span class="conv-choice-icon" aria-hidden="true">📏</span>
+            <span class="conv-choice-body">
+              <span class="conv-choice-title">Panjang</span>
+              <span class="conv-choice-sub">km, m, cm, mm</span>
+            </span>
+          </button>
+
+          <button type="button" data-conv-choice="mass">
+            <span class="conv-choice-icon" aria-hidden="true">⚖️</span>
+            <span class="conv-choice-body">
+              <span class="conv-choice-title">Berat &amp; Massa</span>
+              <span class="conv-choice-sub">kg, g, mg, lb</span>
+            </span>
+          </button>
+
+          <button type="button" data-conv-choice="temperature">
+            <span class="conv-choice-icon" aria-hidden="true">🌡️</span>
+            <span class="conv-choice-body">
+              <span class="conv-choice-title">Suhu</span>
+              <span class="conv-choice-sub">°C, °F, K</span>
+            </span>
+          </button>
+
+          <button type="button" data-conv-choice="area">
+            <span class="conv-choice-icon" aria-hidden="true">📐</span>
+            <span class="conv-choice-body">
+              <span class="conv-choice-title">Luas Area</span>
+              <span class="conv-choice-sub">km², ha, m², cm²</span>
+            </span>
+          </button>
+
+          <button type="button" data-conv-choice="volume">
+            <span class="conv-choice-icon" aria-hidden="true">🧊</span>
+            <span class="conv-choice-body">
+              <span class="conv-choice-title">Volume &amp; Kapasitas</span>
+              <span class="conv-choice-sub">m³, L, mL</span>
+            </span>
+          </button>
+
+          <button type="button" data-conv-choice="speed">
+            <span class="conv-choice-icon" aria-hidden="true">🚀</span>
+            <span class="conv-choice-body">
+              <span class="conv-choice-title">Kecepatan</span>
+              <span class="conv-choice-sub">km/h, m/s, mph</span>
+            </span>
+          </button>
+
+          <button type="button" data-conv-choice="pressure">
+            <span class="conv-choice-icon" aria-hidden="true">🎚️</span>
+            <span class="conv-choice-body">
+              <span class="conv-choice-title">Tekanan</span>
+              <span class="conv-choice-sub">bar, atm, kPa, psi</span>
+            </span>
+          </button>
+
+          <button type="button" data-conv-choice="energy-power">
+            <span class="conv-choice-icon" aria-hidden="true">⚡</span>
+            <span class="conv-choice-body">
+              <span class="conv-choice-title">Energi &amp; Daya</span>
+              <span class="conv-choice-sub">kJ, kcal, W, kW</span>
+            </span>
+          </button>
+
+          <button type="button" data-conv-choice="time">
+            <span class="conv-choice-icon" aria-hidden="true">⏱️</span>
+            <span class="conv-choice-body">
+              <span class="conv-choice-title">Waktu</span>
+              <span class="conv-choice-sub">hari, jam, menit, detik</span>
+            </span>
+          </button>
         </div>
 
         <p class="conv-group-label">B. Dunia Digital, Coding &amp; Desain</p>
         <div id="conv-choice-list-digital">
-          <button type="button" data-conv-choice="storage">Penyimpanan Data</button>
-          <button type="button" data-conv-choice="net-speed">Kecepatan Internet</button>
-          <button type="button" data-conv-choice="number-base">Sistem Bilangan</button>
-          <button type="button" data-conv-choice="color">Kode Warna</button>
-          <button type="button" data-conv-choice="css-unit">Tipografi &amp; Layar CSS</button>
-          <button type="button" data-conv-choice="code-time">Format Waktu Coding</button>
+          <button type="button" data-conv-choice="storage">
+            <span class="conv-choice-icon" aria-hidden="true">💾</span>
+            <span class="conv-choice-body">
+              <span class="conv-choice-title">Penyimpanan Data</span>
+              <span class="conv-choice-sub">TB, GB, MB, KB</span>
+            </span>
+          </button>
+
+          <button type="button" data-conv-choice="net-speed">
+            <span class="conv-choice-icon" aria-hidden="true">🌐</span>
+            <span class="conv-choice-body">
+              <span class="conv-choice-title">Kecepatan Internet</span>
+              <span class="conv-choice-sub">Gbps, Mbps, Kbps, MB/s</span>
+            </span>
+          </button>
+
+          <button type="button" data-conv-choice="number-base">
+            <span class="conv-choice-icon" aria-hidden="true">🔢</span>
+            <span class="conv-choice-body">
+              <span class="conv-choice-title">Sistem Bilangan</span>
+              <span class="conv-choice-sub">Desimal, Biner, Hex, Oktal</span>
+            </span>
+          </button>
+
+          <button type="button" data-conv-choice="color">
+            <span class="conv-choice-icon" aria-hidden="true">🎨</span>
+            <span class="conv-choice-body">
+              <span class="conv-choice-title">Kode Warna</span>
+              <span class="conv-choice-sub">HEX, RGB, HSL</span>
+            </span>
+          </button>
+
+          <button type="button" data-conv-choice="css-unit">
+            <span class="conv-choice-icon" aria-hidden="true">🖥️</span>
+            <span class="conv-choice-body">
+              <span class="conv-choice-title">Tipografi &amp; Layar CSS</span>
+              <span class="conv-choice-sub">px, rem, em</span>
+            </span>
+          </button>
+
+          <button type="button" data-conv-choice="code-time">
+            <span class="conv-choice-icon" aria-hidden="true">💻</span>
+            <span class="conv-choice-body">
+              <span class="conv-choice-title">Format Waktu Coding</span>
+              <span class="conv-choice-sub">ms, s, menit</span>
+            </span>
+          </button>
         </div>
 
         <p class="conv-group-label">C. Dapur &amp; Gaya Hidup</p>
         <div id="conv-choice-list-lifestyle">
-          <button type="button" data-conv-choice="cooking-volume">Takaran Masak (Volume)</button>
-          <button type="button" data-conv-choice="timezone">Zona Waktu</button>
-          <button type="button" data-conv-choice="fuel">Konsumsi BBM</button>
-          <button type="button" data-conv-choice="cooking-mass">Takaran Masak (Vol ↔ Berat)</button>
+          <button type="button" data-conv-choice="cooking-volume">
+            <span class="conv-choice-icon" aria-hidden="true">🥄</span>
+            <span class="conv-choice-body">
+              <span class="conv-choice-title">Takaran Masak (Volume)</span>
+              <span class="conv-choice-sub">cup, sdm, sdt, mL</span>
+            </span>
+          </button>
+
+          <button type="button" data-conv-choice="timezone">
+            <span class="conv-choice-icon" aria-hidden="true">🕒</span>
+            <span class="conv-choice-body">
+              <span class="conv-choice-title">Zona Waktu</span>
+              <span class="conv-choice-sub">WIB, WITA, WIT, UTC</span>
+            </span>
+          </button>
+
+          <button type="button" data-conv-choice="fuel">
+            <span class="conv-choice-icon" aria-hidden="true">⛽</span>
+            <span class="conv-choice-body">
+              <span class="conv-choice-title">Konsumsi BBM</span>
+              <span class="conv-choice-sub">km/L, mpg</span>
+            </span>
+          </button>
+
+          <button type="button" data-conv-choice="cooking-mass">
+            <span class="conv-choice-icon" aria-hidden="true">🥣</span>
+            <span class="conv-choice-body">
+              <span class="conv-choice-title">Takaran Masak (Vol ↔ Berat)</span>
+              <span class="conv-choice-sub">mL ↔ gram</span>
+            </span>
+          </button>
         </div>
 
         <p class="conv-group-label">D. Teknis &amp; Utilitas Tambahan</p>
         <div id="conv-choice-list-technical">
-          <button type="button" data-conv-choice="angle">Sudut</button>
-          <button type="button" data-conv-choice="frequency">Frekuensi</button>
-          <button type="button" data-conv-choice="calendar-number">Kalender &amp; Angka</button>
+          <button type="button" data-conv-choice="angle">
+            <span class="conv-choice-icon" aria-hidden="true">📐</span>
+            <span class="conv-choice-body">
+              <span class="conv-choice-title">Sudut</span>
+              <span class="conv-choice-sub">deg, rad, grad</span>
+            </span>
+          </button>
+
+          <button type="button" data-conv-choice="frequency">
+            <span class="conv-choice-icon" aria-hidden="true">📡</span>
+            <span class="conv-choice-body">
+              <span class="conv-choice-title">Frekuensi</span>
+              <span class="conv-choice-sub">GHz, MHz, kHz, Hz</span>
+            </span>
+          </button>
+
+          <button type="button" data-conv-choice="calendar-number">
+            <span class="conv-choice-icon" aria-hidden="true">🏛️</span>
+            <span class="conv-choice-body">
+              <span class="conv-choice-title">Kalender &amp; Angka</span>
+              <span class="conv-choice-sub">Arab ↔ Romawi</span>
+            </span>
+          </button>
         </div>
       </div>
 
