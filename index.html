@@ -32,23 +32,25 @@
         <p>ATLASSIO TECHNOLOGY</p>
       </div>
 
-      <!-- Navigasi halaman fitur -->
+      <!-- Navigasi halaman fitur (Tombol Dashboard Liquid Glass) -->
       <div id="feature-topbar" hidden>
-        <button type="button" data-nav-target="dashboard">
-          Dashboard
+        <button type="button" class="btn-liquid-glass" data-nav-target="dashboard">
+          <span class="glass-glare" aria-hidden="true"></span>
+          <span>Dashboard</span>
         </button>
       </div>
     </div>
 
-    <!-- Tombol headset Lapor Bug & Saran + Toggle Tema -->
+    <!-- Tombol Liquid Glass: Lapor Bug & Saran + Toggle Tema -->
     <div class="header-actions">
       <button
         type="button"
         id="btn-feedback-open"
-        class="header-icon-btn"
+        class="header-icon-btn btn-liquid-glass"
         aria-label="Lapor Bug dan Saran"
         title="Lapor Bug &amp; Saran"
       >
+        <span class="glass-glare" aria-hidden="true"></span>
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M3 14v-2a9 9 0 0 1 18 0v2"></path>
           <rect x="2" y="13" width="4" height="7" rx="2"></rect>
@@ -61,10 +63,11 @@
       <button
         type="button"
         id="btn-theme-toggle"
-        class="header-icon-btn"
+        class="header-icon-btn btn-liquid-glass"
         aria-label="Ganti Mode Terang atau Gelap"
         title="Ganti Mode Terang / Gelap"
       >
+        <span class="glass-glare" aria-hidden="true"></span>
         <span id="theme-icon" aria-hidden="true">🌙</span>
         <span id="theme-label" class="header-btn-label">Dark</span>
       </button>
@@ -83,24 +86,28 @@
 
       <div class="dashboard-cards">
         <button type="button" class="dash-card dash-card-blue" data-nav-target="random-group">
+          <span class="card-glass-glare" aria-hidden="true"></span>
           <span class="dash-card-title">Random Group</span>
           <span class="dash-card-desc">Bagi kelompok dengan acak dan adil.</span>
           <span class="dash-card-arrow" aria-hidden="true">→</span>
         </button>
 
         <button type="button" class="dash-card dash-card-purple" data-nav-target="auto-pick">
+          <span class="card-glass-glare" aria-hidden="true"></span>
           <span class="dash-card-title">Auto Pick</span>
           <span class="dash-card-desc">Pilih secara otomatis dengan presisi.</span>
           <span class="dash-card-arrow" aria-hidden="true">→</span>
         </button>
 
         <button type="button" class="dash-card dash-card-indigo" data-nav-target="spin-wheel">
+          <span class="card-glass-glare" aria-hidden="true"></span>
           <span class="dash-card-title">Spin Wheel</span>
           <span class="dash-card-desc">Putar roda keberuntungan dengan mudah.</span>
           <span class="dash-card-arrow" aria-hidden="true">→</span>
         </button>
 
         <button type="button" class="dash-card dash-card-green" data-nav-target="converter">
+          <span class="card-glass-glare" aria-hidden="true"></span>
           <span class="dash-card-title">Kalkulator Konversi</span>
           <span class="dash-card-desc">Konversi satuan dan hitung dengan cepat.</span>
           <span class="dash-card-arrow" aria-hidden="true">→</span>

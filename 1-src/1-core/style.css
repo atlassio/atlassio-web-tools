@@ -24,6 +24,41 @@
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 18px;
+
+  /* Liquid Glass Variables (Light Mode) */
+  --header-glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-btn-bg: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.85) 0%,
+    rgba(244, 247, 253, 0.48) 100%
+  );
+  --glass-btn-bg-hover: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(232, 241, 255, 0.72) 100%
+  );
+  --glass-btn-border: rgba(255, 255, 255, 0.92);
+  --glass-btn-highlight: inset 0 1.5px 1px rgba(255, 255, 255, 1),
+                         inset 0 -1px 2px rgba(15, 23, 42, 0.07);
+  --glass-btn-shadow: 0 6px 16px -3px rgba(15, 23, 42, 0.09),
+                      0 2px 5px -1px rgba(15, 23, 42, 0.05);
+
+  /* Liquid Glass Dashboard Cards (Light Mode) */
+  --card-glass-bg: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.86) 0%,
+    rgba(255, 255, 255, 0.52) 100%
+  );
+  --card-glass-bg-hover: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(232, 241, 255, 0.78) 100%
+  );
+  --card-glass-border: rgba(255, 255, 255, 0.95);
+  --card-glass-highlight: inset 0 1.5px 1.5px rgba(255, 255, 255, 1),
+                          inset 0 -1.5px 3px rgba(15, 23, 42, 0.05);
+  --card-glass-shadow: 0 10px 26px -6px rgba(15, 23, 42, 0.08),
+                       0 3px 8px -2px rgba(15, 23, 42, 0.04);
 }
 
 [data-theme="dark"] {
@@ -45,6 +80,41 @@
   --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.45);
   --shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.72);
   --modal-backdrop: rgba(2, 6, 23, 0.78);
+
+  /* Liquid Glass Variables (Dark Mode) */
+  --header-glass-bg: rgba(13, 21, 42, 0.68);
+  --glass-btn-bg: linear-gradient(
+    135deg,
+    rgba(30, 47, 86, 0.65) 0%,
+    rgba(19, 31, 61, 0.38) 100%
+  );
+  --glass-btn-bg-hover: linear-gradient(
+    135deg,
+    rgba(56, 189, 248, 0.22) 0%,
+    rgba(30, 47, 86, 0.65) 100%
+  );
+  --glass-btn-border: rgba(255, 255, 255, 0.18);
+  --glass-btn-highlight: inset 0 1.5px 1px rgba(255, 255, 255, 0.28),
+                         inset 0 -1px 2px rgba(0, 0, 0, 0.4);
+  --glass-btn-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.5),
+                      0 2px 6px -1px rgba(0, 0, 0, 0.35);
+
+  /* Liquid Glass Dashboard Cards (Dark Mode) */
+  --card-glass-bg: linear-gradient(
+    145deg,
+    rgba(22, 35, 68, 0.72) 0%,
+    rgba(13, 21, 42, 0.48) 100%
+  );
+  --card-glass-bg-hover: linear-gradient(
+    145deg,
+    rgba(30, 48, 92, 0.85) 0%,
+    rgba(19, 31, 61, 0.65) 100%
+  );
+  --card-glass-border: rgba(255, 255, 255, 0.14);
+  --card-glass-highlight: inset 0 1.5px 1px rgba(255, 255, 255, 0.22),
+                          inset 0 -1.5px 3px rgba(0, 0, 0, 0.45);
+  --card-glass-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.52),
+                       0 3px 8px -2px rgba(0, 0, 0, 0.38);
 }
 
 *,
@@ -60,6 +130,10 @@ body {
   min-height: 100%;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   background-color: var(--bg-page);
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(37, 99, 235, 0.08), transparent 38%),
+    radial-gradient(circle at 88% 24%, rgba(124, 58, 237, 0.07), transparent 40%),
+    radial-gradient(circle at 50% 85%, rgba(5, 150, 105, 0.06), transparent 42%);
   color: var(--text-main);
   line-height: 1.55;
   transition: background-color 0.2s ease, color 0.2s ease;
@@ -75,7 +149,7 @@ button {
    ========================================================================== */
 .site-header {
   position: sticky;
-  top: 0;
+  top: 12px;
   z-index: 40;
   max-width: 1120px;
   margin: 16px auto 20px;
@@ -84,7 +158,9 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  background-color: var(--bg-surface);
+  background-color: var(--header-glass-bg);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-card);
@@ -116,46 +192,117 @@ button {
   text-transform: uppercase;
 }
 
-#feature-topbar button {
-  padding: 7px 14px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-subtle);
-  background-color: var(--bg-muted);
-  color: var(--text-main);
-  font-size: 13px;
-  font-weight: 600;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
-}
-
-#feature-topbar button:hover {
-  background-color: var(--bg-soft-accent);
-  border-color: var(--border-accent);
-}
-
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   flex-shrink: 0;
 }
 
-.header-icon-btn {
+/* ==========================================================================
+   TOMBOL LIQUID GLASS (DASHBOARD + LAPOR BUG & SARAN + DARK/LIGHT MODE)
+   ========================================================================== */
+#feature-topbar button,
+.header-icon-btn,
+.btn-liquid-glass {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 8px 12px;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 16px;
   border-radius: 999px;
-  border: 1px solid var(--border-subtle);
-  background-color: var(--bg-muted);
+  background: var(--glass-btn-bg);
+  backdrop-filter: blur(20px) saturate(190%);
+  -webkit-backdrop-filter: blur(20px) saturate(190%);
+  border: 1px solid var(--glass-btn-border);
+  box-shadow: var(--glass-btn-highlight), var(--glass-btn-shadow);
   color: var(--text-main);
   font-size: 13px;
   font-weight: 600;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  overflow: hidden;
+  user-select: none;
+  transition:
+    transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
-.header-icon-btn:hover {
-  background-color: var(--bg-soft-accent);
+/* Lapisan pantulan kaca optik atas (.glass-glare) */
+.glass-glare {
+  position: absolute;
+  inset: 1px 2px auto 2px;
+  height: 48%;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+}
+
+[data-theme="dark"] .glass-glare {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+/* Kilauan cahaya melintas (Specular Sheen khas Apple Liquid Glass) */
+#feature-topbar button::before,
+.header-icon-btn::before,
+.btn-liquid-glass::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -110%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.5),
+    transparent
+  );
+  transform: skewX(-22deg);
+  transition: left 0.55s ease;
+  pointer-events: none;
+}
+
+#feature-topbar button:hover,
+.header-icon-btn:hover,
+.btn-liquid-glass:hover {
+  background: var(--glass-btn-bg-hover);
   border-color: var(--border-accent);
+  transform: translateY(-2px) scale(1.02);
+}
+
+#feature-topbar button:hover::before,
+.header-icon-btn:hover::before,
+.btn-liquid-glass:hover::before {
+  left: 145%;
+}
+
+#feature-topbar button:active,
+.header-icon-btn:active,
+.btn-liquid-glass:active {
+  transform: scale(0.95);
+  transition-duration: 0.1s;
+}
+
+.header-icon-btn svg,
+.header-icon-btn i,
+.header-icon-btn #theme-icon {
+  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.header-icon-btn:hover svg,
+.header-icon-btn:hover i,
+.header-icon-btn:hover #theme-icon {
+  transform: scale(1.12);
 }
 
 /* ==========================================================================
@@ -216,6 +363,10 @@ button {
   opacity: 0.94;
 }
 
+/* ==========================================================================
+   4 KARTU MENU UTAMA — LIQUID GLASS STYLE
+   (Random Group, Auto Pick, Spin Wheel, Kalkulator Konversi)
+   ========================================================================== */
 .dashboard-cards {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -224,50 +375,173 @@ button {
 }
 
 .dash-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   justify-content: space-between;
   gap: 8px;
   width: 100%;
-  min-height: 124px;
+  min-height: 132px;
   padding: 18px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-subtle);
-  background-color: var(--bg-surface);
+  border-radius: 16px;
+  border: 1px solid var(--card-glass-border);
+  background: var(--card-glass-bg);
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  box-shadow: var(--card-glass-highlight), var(--card-glass-shadow);
   color: var(--text-main);
   text-align: left;
-  box-shadow: var(--shadow-card);
-  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+  overflow: hidden;
+  user-select: none;
+  transition:
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+/* Pantulan lensa kaca bagian atas kartu */
+.card-glass-glare {
+  position: absolute;
+  inset: 1px 2px auto 2px;
+  height: 44%;
+  border-radius: 15px 15px 40% 40%;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.65) 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+}
+
+[data-theme="dark"] .card-glass-glare {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+/* Kilauan cahaya melintas saat kartu di-hover */
+.dash-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.55),
+    transparent
+  );
+  transform: skewX(-24deg);
+  transition: left 0.65s ease;
+  pointer-events: none;
+}
+
+[data-theme="dark"] .dash-card::before {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.16),
+    transparent
+  );
 }
 
 .dash-card:hover {
-  background-color: var(--bg-soft-accent);
-  border-color: var(--border-accent);
-  transform: translateY(-2px);
+  background: var(--card-glass-bg-hover);
+  transform: translateY(-4px) scale(1.015);
 }
 
-.dash-card-blue { border-top: 4px solid var(--accent-primary); }
-.dash-card-purple { border-top: 4px solid var(--accent-purple); }
-.dash-card-indigo { border-top: 4px solid var(--accent-indigo); }
-.dash-card-green { border-top: 4px solid var(--accent-green); }
+.dash-card:hover::before {
+  left: 155%;
+}
+
+.dash-card:active {
+  transform: scale(0.97);
+  transition-duration: 0.1s;
+}
+
+/* Aksen Tepi Kaca & Glow Warna Tiap Fitur */
+.dash-card-blue {
+  border-top: 3px solid var(--accent-primary);
+}
+.dash-card-blue:hover {
+  border-color: var(--accent-primary);
+  box-shadow: var(--card-glass-highlight), 0 14px 30px -6px rgba(29, 78, 216, 0.22);
+}
+
+.dash-card-purple {
+  border-top: 3px solid var(--accent-purple);
+}
+.dash-card-purple:hover {
+  border-color: var(--accent-purple);
+  box-shadow: var(--card-glass-highlight), 0 14px 30px -6px rgba(124, 58, 237, 0.22);
+}
+
+.dash-card-indigo {
+  border-top: 3px solid var(--accent-indigo);
+}
+.dash-card-indigo:hover {
+  border-color: var(--accent-indigo);
+  box-shadow: var(--card-glass-highlight), 0 14px 30px -6px rgba(2, 132, 199, 0.22);
+}
+
+.dash-card-green {
+  border-top: 3px solid var(--accent-green);
+}
+.dash-card-green:hover {
+  border-color: var(--accent-green);
+  box-shadow: var(--card-glass-highlight), 0 14px 30px -6px rgba(5, 150, 105, 0.22);
+}
 
 .dash-card-title {
+  position: relative;
+  z-index: 1;
   font-size: 16px;
   font-weight: 800;
 }
 
 .dash-card-desc {
+  position: relative;
+  z-index: 1;
   font-size: 13px;
   color: var(--text-muted);
   line-height: 1.45;
 }
 
 .dash-card-arrow {
+  position: relative;
+  z-index: 1;
   align-self: flex-end;
-  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  font-size: 15px;
   font-weight: 700;
   color: var(--accent-primary);
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease;
+}
+
+[data-theme="dark"] .dash-card-arrow {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.dash-card-purple .dash-card-arrow { color: var(--accent-purple); }
+.dash-card-indigo .dash-card-arrow { color: var(--accent-indigo); }
+.dash-card-green .dash-card-arrow { color: var(--accent-green); }
+
+.dash-card:hover .dash-card-arrow {
+  transform: translateX(4px) scale(1.08);
 }
 
 /* ==========================================================================
@@ -621,6 +895,7 @@ input[type="text"] {
 
 @media (max-width: 600px) {
   .site-header {
+    top: 8px;
     margin: 10px 10px 14px;
     padding: 12px 14px;
     gap: 8px;
@@ -634,9 +909,14 @@ input[type="text"] {
     display: none;
   }
 
+  #feature-topbar button {
+    padding: 7px 14px;
+    font-size: 12px;
+  }
+
   .header-icon-btn {
     padding: 8px;
-    border-radius: var(--radius-sm);
+    border-radius: 999px;
     min-width: 38px;
     min-height: 38px;
     justify-content: center;
@@ -661,7 +941,7 @@ input[type="text"] {
 
   .dash-card {
     padding: 14px;
-    min-height: 104px;
+    min-height: 112px;
   }
 
   .dash-summary-panel {
