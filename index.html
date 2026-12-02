@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="1-src/1-core/print.css" />
 
   <!-- Feature Stylesheets -->
+  <link rel="stylesheet" href="2-features/1-random-group/random-group.css" />
   <link rel="stylesheet" href="2-features/2-auto-pick/auto-pick.css" />
   <link rel="stylesheet" href="2-features/3-spin-wheel/spin-wheel.css" />
   <link rel="stylesheet" href="2-features/4-converter/converter.css" />
@@ -128,125 +129,133 @@
     <!-- RANDOM GROUP -->
     <section id="view-random-group" hidden>
 
-      <h2>Random Group</h2>
+      <h2>Pembagian Tim &amp; Penentuan Ketua</h2>
 
-      <div>
-        <label for="rg-names">
-          Daftar Nama (satu nama per baris atau pisahkan dengan koma)
-        </label>
-        <br />
+      <div class="rg-workspace">
+        <!-- KOLOM KIRI (ATAS DI HP): INPUT & PENGATURAN -->
+        <div class="rg-config-panel">
+          <div class="rg-field-block">
+            <label for="rg-names">
+              Nama Anggota (pisahkan dengan baris baru atau koma)
+            </label>
+            <textarea
+              id="rg-names"
+              rows="6"
+              cols="40"
+              placeholder="amel&#10;andre&#10;iqbal&#10;iki&#10;dewo&#10;kaput"
+            ></textarea>
+          </div>
 
-        <textarea
-          id="rg-names"
-          rows="6"
-          cols="40"
-          placeholder="amel&#10;andre&#10;iqbal&#10;iki&#10;dewo&#10;kaput"
-        ></textarea>
-      </div>
+          <!-- Kotak Status & Duplikat -->
+          <div class="rg-status-box">
+            <p id="rg-status" role="status"></p>
+            <button
+              type="button"
+              id="rg-dedup-btn"
+              disabled
+            >
+              Hapus Nama Duplikat
+            </button>
+          </div>
 
-      <div>
-        <label for="rg-mode">Mode Pembagian</label>
+          <!-- Cara Pembagian & Nilai Jumlah -->
+          <div class="rg-division-grid">
+            <div class="rg-field-block">
+              <label for="rg-mode">Cara Pembagian</label>
+              <select id="rg-mode">
+                <option value="group-count">
+                  Berdasarkan Jumlah Tim
+                </option>
+                <option value="per-group">
+                  Berdasarkan Jumlah Anggota per Tim
+                </option>
+              </select>
+            </div>
 
-        <select id="rg-mode">
-          <option value="group-count">
-            Berdasarkan Jumlah Kelompok
-          </option>
+            <div class="rg-field-block">
+              <label for="rg-size">Nilai Jumlah</label>
+              <input
+                id="rg-size"
+                type="number"
+                min="1"
+                value="2"
+              />
+            </div>
+          </div>
 
-          <option value="per-group">
-            Berdasarkan Jumlah Anggota per Kelompok
-          </option>
-        </select>
-      </div>
+          <!-- Sistem Ketua dan Wakil -->
+          <div class="rg-leader-box">
+            <div class="rg-leader-header">
+              <span>Tentukan Ketua &amp; Perwakilan per Tim:</span>
+              <button
+                type="button"
+                id="rg-leader-toggle"
+                aria-pressed="false"
+              >
+                OFF
+              </button>
+            </div>
 
-      <div>
-        <label for="rg-size">Nilai Jumlah</label>
+            <div id="rg-leader-options" hidden>
+              <label for="rg-leader-count">
+                Jumlah Ketua / Perwakilan per Tim
+              </label>
+              <select id="rg-leader-count">
+                <option value="1">1 (Ketua saja)</option>
+                <option value="2">2 (Ketua &amp; Wakil)</option>
+              </select>
+            </div>
+          </div>
 
-        <input
-          id="rg-size"
-          type="number"
-          min="1"
-          value="2"
-        />
-      </div>
+          <!-- Tombol Eksekusi Utama -->
+          <div class="rg-primary-actions">
+            <button type="button" id="rg-generate-btn">
+              Acak Kelompok
+            </button>
+            <button type="button" id="rg-simulate-btn">
+              Simulasi
+            </button>
+          </div>
+        </div>
 
-      <!-- Ketua dan Wakil -->
-      <div>
-        <span>Sistem Ketua / Wakil:</span>
+        <!-- KOLOM KANAN (BAWAH DI HP): HASIL PENGACAKAN & TOMBOL AKSI -->
+        <div class="rg-output-panel">
+          <div>
+            <h3 class="rg-result-heading">Hasil Pengacakan</h3>
+            <div id="rg-result"></div>
+          </div>
 
-        <button
-          type="button"
-          id="rg-leader-toggle"
-          aria-pressed="false"
-        >
-          OFF
-        </button>
+          <div class="rg-result-actions">
+            <button
+              type="button"
+              id="rg-copy-btn"
+              hidden
+            >
+              Salin Hasil
+            </button>
 
-        <div id="rg-leader-options" hidden>
-          <label for="rg-leader-count">
-            Jumlah Ketua / Wakil
-          </label>
+            <button
+              type="button"
+              id="rg-export-excel-btn"
+              hidden
+            >
+              Download Excel (.xlsx)
+            </button>
 
-          <select id="rg-leader-count">
-            <option value="1">1 (Ketua saja)</option>
-            <option value="2">2 (Ketua &amp; Wakil)</option>
-          </select>
+            <button
+              type="button"
+              id="rg-print-btn"
+              hidden
+            >
+              Cetak Hasil
+            </button>
+
+            <button type="button" id="rg-clear-btn">
+              Reset Data
+            </button>
+          </div>
         </div>
       </div>
-
-      <!-- Tombol kontrol -->
-      <div>
-
-        <button type="button" id="rg-generate-btn">
-          Acak Kelompok
-        </button>
-
-        <button type="button" id="rg-simulate-btn">
-          Simulasi
-        </button>
-
-        <button
-          type="button"
-          id="rg-dedup-btn"
-          disabled
-        >
-          Hapus Nama Duplikat
-        </button>
-
-        <button
-          type="button"
-          id="rg-copy-btn"
-          hidden
-        >
-          Salin Hasil
-        </button>
-
-        <button
-          type="button"
-          id="rg-export-excel-btn"
-          hidden
-        >
-          Download Excel (.xlsx)
-        </button>
-
-        <!-- TOMBOL CETAK -->
-        <button
-          type="button"
-          id="rg-print-btn"
-          hidden
-        >
-          Cetak Hasil
-        </button>
-
-        <button type="button" id="rg-clear-btn">
-          Bersihkan
-        </button>
-
-      </div>
-
-      <p id="rg-status" role="status"></p>
-
-      <!-- HASIL PENGACAKAN -->
-      <div id="rg-result"></div>
 
     </section>
 

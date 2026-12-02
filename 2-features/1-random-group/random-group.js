@@ -1,6 +1,6 @@
 // =====================================================
 // ATLASSIO RANDOM GROUP
-// Updated: Print System & Simulation Integration
+// Updated: Print System, Simulation Integration & Liquid Glass Leader Count
 // =====================================================
 
 // Karakter yang diizinkan
@@ -523,8 +523,52 @@ function initRandomGroup() {
   }
 
   // ===================================================
-  // LEADER UI
+  // LEADER UI & LIQUID GLASS OPTION BUTTONS
   // ===================================================
+
+  let syncLeaderCountLiquidGlass = () => {};
+
+  function initLeaderCountLiquidGlass() {
+    if (!leaderCountSelect || leaderCountSelect.dataset.lgEnhanced === 'true') {
+      return;
+    }
+    leaderCountSelect.dataset.lgEnhanced = 'true';
+
+    const wrap = document.createElement('div');
+    wrap.className = 'rg-lg-choice-group';
+    wrap.setAttribute('role', 'group');
+    wrap.setAttribute('aria-label', 'Jumlah Ketua / Perwakilan per Tim');
+
+    const buttons = Array.from(leaderCountSelect.options).map((opt) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'rg-lg-choice-btn';
+      btn.dataset.value = opt.value;
+      btn.textContent = opt.textContent.trim();
+
+      btn.addEventListener('click', () => {
+        leaderCountSelect.value = opt.value;
+        leaderCountSelect.dispatchEvent(new Event('change', { bubbles: true }));
+        syncLeaderCountLiquidGlass();
+      });
+
+      wrap.appendChild(btn);
+      return btn;
+    });
+
+    syncLeaderCountLiquidGlass = () => {
+      buttons.forEach((btn) => {
+        const active = btn.dataset.value === leaderCountSelect.value;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+    };
+
+    leaderCountSelect.classList.add('rg-lg-select-native');
+    leaderCountSelect.insertAdjacentElement('afterend', wrap);
+    leaderCountSelect.addEventListener('change', syncLeaderCountLiquidGlass);
+    syncLeaderCountLiquidGlass();
+  }
 
   function syncLeaderUI() {
 
@@ -551,6 +595,7 @@ function initRandomGroup() {
   }
 
   syncLeaderUI();
+  initLeaderCountLiquidGlass();
   syncOutputActionButtons();
 
   // ===================================================
@@ -753,6 +798,7 @@ function initRandomGroup() {
       isLeaderEnabled = true;
       if (leaderCountSelect) {
         leaderCountSelect.value = '2';
+        syncLeaderCountLiquidGlass();
       }
       syncLeaderUI();
 

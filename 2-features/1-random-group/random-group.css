@@ -1,0 +1,535 @@
+/* ==========================================================================
+   ATLASSIO WEB TOOLS — RANDOM GROUP UI & UX STYLES (LIQUID GLASS, LIGHT & DARK)
+   Referensi Sketsa Mobile + Adaptasi Layout 2-Kolom Desktop
+   ========================================================================== */
+
+#view-random-group {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 22px 24px 44px;
+  color: var(--text-main);
+  --lg-panel-bg: rgba(255, 255, 255, 0.72);
+  --lg-card-bg: rgba(255, 255, 255, 0.62);
+  --lg-input-bg: rgba(255, 255, 255, 0.78);
+  --lg-border: rgba(148, 163, 184, 0.34);
+  --lg-border-strong: rgba(59, 130, 246, 0.45);
+  --lg-shine: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  --lg-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="dark"] #view-random-group {
+  --lg-panel-bg: rgba(15, 23, 42, 0.68);
+  --lg-card-bg: rgba(30, 41, 59, 0.56);
+  --lg-input-bg: rgba(15, 23, 42, 0.76);
+  --lg-border: rgba(148, 163, 184, 0.22);
+  --lg-border-strong: rgba(96, 165, 250, 0.45);
+  --lg-shine: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --lg-shadow: 0 14px 36px rgba(0, 0, 0, 0.36);
+}
+
+#view-random-group > h2 {
+  margin: 0 0 18px;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-align: center;
+  color: var(--text-main);
+}
+
+/* Grid Utama: 2 Kolom di Desktop (Kiri: Form Input, Kanan: Hasil Pengacakan) */
+#view-random-group .rg-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 20px;
+  align-items: start;
+}
+
+#view-random-group .rg-config-panel,
+#view-random-group .rg-output-panel {
+  background: var(--lg-panel-bg);
+  backdrop-filter: blur(16px) saturate(165%);
+  -webkit-backdrop-filter: blur(16px) saturate(165%);
+  border: 1px solid var(--lg-border);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  box-shadow: var(--lg-shadow), var(--lg-shine);
+}
+
+#view-random-group .rg-output-panel {
+  border-top: 3px solid var(--accent-primary);
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* Setiap Blok Field */
+#view-random-group .rg-field-block {
+  margin-bottom: 14px;
+}
+
+#view-random-group .rg-field-block label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+#view-random-group #rg-names {
+  width: 100%;
+  min-height: 128px;
+  padding: 11px 13px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--lg-border);
+  background: var(--lg-input-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  resize: vertical;
+  box-shadow: var(--lg-shine);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+#view-random-group #rg-mode,
+#view-random-group #rg-size,
+#view-random-group #rg-leader-count {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--lg-border);
+  background: var(--lg-input-bg);
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06), var(--lg-shine);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+#view-random-group #rg-names:hover,
+#view-random-group #rg-mode:hover,
+#view-random-group #rg-size:hover,
+#view-random-group #rg-leader-count:hover {
+  border-color: var(--lg-border-strong);
+}
+
+#view-random-group #rg-names:focus,
+#view-random-group #rg-mode:focus,
+#view-random-group #rg-size:focus,
+#view-random-group #rg-leader-count:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.24), var(--lg-shine);
+}
+
+/* Kotak Status & Hapus Duplikat */
+#view-random-group .rg-status-box {
+  margin-bottom: 14px;
+  padding: 11px 13px;
+  border-radius: var(--radius-md);
+  background: var(--lg-card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--lg-border);
+  box-shadow: var(--lg-shine);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#view-random-group #rg-status {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  min-height: 18px;
+}
+
+#view-random-group #rg-status:empty::before {
+  content: "Status siap — masukkan daftar nama anggota.";
+  opacity: 0.75;
+  font-weight: 500;
+}
+
+#view-random-group #rg-dedup-btn {
+  align-self: flex-start;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--lg-border-strong);
+  background: rgba(59, 130, 246, 0.14);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--text-main);
+  font-size: 12.5px;
+  font-weight: 600;
+  box-shadow: var(--lg-shine);
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+
+#view-random-group #rg-dedup-btn:hover:not(:disabled) {
+  background: rgba(59, 130, 246, 0.24);
+  border-color: var(--accent-primary);
+  transform: translateY(-1px);
+}
+
+/* Baris Mode Pembagian & Nilai Jumlah */
+#view-random-group .rg-division-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 0.85fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+#view-random-group .rg-division-grid > div {
+  margin-bottom: 0;
+}
+
+/* Blok Toggle Ketua / Wakil (Kapsul Liquid Glass) */
+#view-random-group .rg-leader-box {
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--lg-card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--lg-border);
+  box-shadow: var(--lg-shine);
+}
+
+#view-random-group .rg-leader-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+#view-random-group #rg-leader-toggle {
+  min-width: 66px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--lg-border);
+  background: var(--lg-input-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--text-muted);
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  box-shadow: var(--lg-shine);
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+#view-random-group #rg-leader-toggle[aria-pressed="true"] {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.88) 0%, rgba(29, 78, 216, 0.92) 100%);
+  border-color: rgba(147, 197, 253, 0.65);
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.32), var(--lg-shine);
+}
+
+#view-random-group #rg-leader-options {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--lg-border);
+}
+
+#view-random-group #rg-leader-options[hidden] {
+  display: none !important;
+}
+
+#view-random-group #rg-leader-options label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* Kontrol Pilihan Liquid Glass untuk Jumlah Ketua / Wakil */
+#view-random-group .rg-lg-select-native {
+  display: none !important;
+}
+
+#view-random-group .rg-lg-choice-group {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+#view-random-group .rg-lg-choice-btn {
+  padding: 9px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--lg-border);
+  background: var(--lg-input-bg);
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: var(--lg-shine);
+  transition: all 0.16s ease;
+}
+
+#view-random-group .rg-lg-choice-btn:hover {
+  border-color: var(--lg-border-strong);
+  background: rgba(59, 130, 246, 0.14);
+  transform: translateY(-1px);
+}
+
+#view-random-group .rg-lg-choice-btn.is-active,
+#view-random-group .rg-lg-choice-btn[aria-pressed="true"] {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.88) 0%, rgba(29, 78, 216, 0.94) 100%);
+  border-color: rgba(147, 197, 253, 0.7);
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.3), var(--lg-shine);
+}
+
+/* Tombol Utama Acak & Simulasi (Liquid Glass) */
+#view-random-group .rg-primary-actions {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 10px;
+}
+
+#view-random-group #rg-generate-btn {
+  padding: 11px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(147, 197, 253, 0.55);
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.88) 0%, rgba(29, 78, 216, 0.94) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 8px 22px rgba(37, 99, 235, 0.3), var(--lg-shine);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+#view-random-group #rg-generate-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: linear-gradient(135deg, rgba(29, 78, 216, 0.95) 0%, rgba(30, 64, 175, 0.98) 100%);
+  box-shadow: 0 10px 26px rgba(37, 99, 235, 0.38), var(--lg-shine);
+}
+
+#view-random-group #rg-simulate-btn {
+  padding: 11px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--lg-border);
+  background: var(--lg-card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--text-main);
+  font-size: 13.5px;
+  font-weight: 700;
+  box-shadow: var(--lg-shine);
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+
+#view-random-group #rg-simulate-btn:hover:not(:disabled) {
+  background: rgba(59, 130, 246, 0.14);
+  border-color: var(--lg-border-strong);
+  transform: translateY(-1px);
+}
+
+/* Panel Kanan: Kotak Hasil Pengacakan */
+#view-random-group .rg-result-heading {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text-main);
+  text-align: center;
+}
+
+#view-random-group #rg-result {
+  min-height: 220px;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: var(--lg-input-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--lg-border);
+  box-shadow: var(--lg-shine);
+  color: var(--text-main);
+}
+
+#view-random-group #rg-result:empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-style: dashed;
+}
+
+#view-random-group #rg-result:empty::before {
+  content: "Hasil pengacakan kelompok akan muncul di sini.";
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
+/* Styling kartu kelompok di dalam #rg-result */
+#view-random-group #rg-result > div,
+#view-random-group #rg-result .rg-group-card {
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  border-radius: var(--radius-sm);
+  background: var(--lg-card-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--lg-border);
+  border-left: 4px solid var(--accent-primary);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05), var(--lg-shine);
+}
+
+#view-random-group #rg-result > div:last-child,
+#view-random-group #rg-result .rg-group-card:last-child {
+  margin-bottom: 0;
+}
+
+#view-random-group #rg-result h3,
+#view-random-group #rg-result h4 {
+  margin: 0 0 6px;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--accent-primary);
+}
+
+#view-random-group #rg-result ul,
+#view-random-group #rg-result ol {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13.5px;
+  color: var(--text-main);
+}
+
+/* Grid Tombol Aksi Bawah: 2 Kolom Simetris (Reset Data di Sebelah Cetak Hasil) */
+#view-random-group .rg-result-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+#view-random-group .rg-result-actions button {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--lg-border);
+  background: var(--lg-card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--text-main);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: var(--lg-shine);
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+
+#view-random-group .rg-result-actions button:hover:not(:disabled) {
+  background: rgba(59, 130, 246, 0.14);
+  border-color: var(--lg-border-strong);
+  transform: translateY(-1px);
+}
+
+#view-random-group .rg-result-actions button[hidden] {
+  display: none !important;
+}
+
+#view-random-group #rg-copy-btn:not([hidden]) {
+  background: rgba(59, 130, 246, 0.15);
+  border-color: var(--lg-border-strong);
+}
+
+#view-random-group #rg-export-excel-btn:not([hidden]) {
+  border-color: rgba(16, 185, 129, 0.55);
+  background: rgba(16, 185, 129, 0.12);
+}
+
+#view-random-group #rg-clear-btn {
+  grid-column: auto;
+  justify-self: stretch;
+  width: 100%;
+  min-width: 0;
+  margin-top: 0;
+  padding: 9px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(239, 68, 68, 0.42);
+  background: rgba(239, 68, 68, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #dc2626;
+  font-weight: 700;
+  box-shadow: var(--lg-shine);
+}
+
+[data-theme="dark"] #view-random-group #rg-clear-btn {
+  color: #f87171;
+  background: rgba(239, 68, 68, 0.18);
+  border-color: rgba(248, 113, 113, 0.38);
+}
+
+#view-random-group #rg-clear-btn:hover:not(:disabled) {
+  background: rgba(239, 68, 68, 0.22);
+  border-color: #ef4444;
+}
+
+/* ==========================================================================
+   RESPONSIVE MOBILE / HP — MENGIKUTI SKETSA TANGAN 1 KOLOM VERTIKAL
+   ========================================================================== */
+@media (max-width: 820px) {
+  #view-random-group .rg-workspace {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  #view-random-group .rg-output-panel {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  #view-random-group {
+    padding: 14px 12px 36px;
+  }
+
+  #view-random-group > h2 {
+    font-size: 20px;
+    margin-bottom: 14px;
+  }
+
+  #view-random-group .rg-config-panel,
+  #view-random-group .rg-output-panel {
+    padding: 14px 13px;
+    border-radius: var(--radius-md);
+  }
+
+  /* Susunan 1 kolom vertikal sesuai sketsa HP */
+  #view-random-group .rg-division-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  #view-random-group .rg-primary-actions {
+    grid-template-columns: 1fr;
+  }
+
+  #view-random-group .rg-result-actions button {
+    width: 100%;
+    margin-bottom: 0;
+  }
+
+  #view-random-group #rg-clear-btn {
+    width: 100%;
+  }
+}

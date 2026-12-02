@@ -136,7 +136,6 @@ body {
     radial-gradient(circle at 50% 85%, rgba(5, 150, 105, 0.06), transparent 42%);
   color: var(--text-main);
   line-height: 1.55;
-  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 button {
@@ -229,7 +228,6 @@ button {
     box-shadow 0.25s ease;
 }
 
-/* Lapisan pantulan kaca optik atas (.glass-glare) */
 .glass-glare {
   position: absolute;
   inset: 1px 2px auto 2px;
@@ -251,7 +249,6 @@ button {
   );
 }
 
-/* Kilauan cahaya melintas (Specular Sheen khas Apple Liquid Glass) */
 #feature-topbar button::before,
 .header-icon-btn::before,
 .btn-liquid-glass::before {
@@ -365,7 +362,6 @@ button {
 
 /* ==========================================================================
    4 KARTU MENU UTAMA — LIQUID GLASS STYLE
-   (Random Group, Auto Pick, Spin Wheel, Kalkulator Konversi)
    ========================================================================== */
 .dashboard-cards {
   display: grid;
@@ -401,7 +397,6 @@ button {
     box-shadow 0.25s ease;
 }
 
-/* Pantulan lensa kaca bagian atas kartu */
 .card-glass-glare {
   position: absolute;
   inset: 1px 2px auto 2px;
@@ -423,7 +418,6 @@ button {
   );
 }
 
-/* Kilauan cahaya melintas saat kartu di-hover */
 .dash-card::before {
   content: "";
   position: absolute;
@@ -465,7 +459,6 @@ button {
   transition-duration: 0.1s;
 }
 
-/* Aksen Tepi Kaca & Glow Warna Tiap Fitur */
 .dash-card-blue {
   border-top: 3px solid var(--accent-primary);
 }
@@ -545,7 +538,7 @@ button {
 }
 
 /* ==========================================================================
-   RINGKASAN STATISTIK (SATU BARIS SEJAJAR) & BAR UPDATE WEB
+   RINGKASAN STATISTIK & BAR UPDATE WEB
    ========================================================================== */
 .dash-summary-panel {
   background-color: var(--bg-surface);
@@ -675,13 +668,14 @@ button {
 }
 
 /* ==========================================================================
-   FEATURE SECTIONS & FORM CONTROLS
+   FEATURE SECTIONS & FORM CONTROLS (LIGHT & DARK SAFE)
    ========================================================================== */
 .app-main > section:not(#view-dashboard) {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   padding: 22px;
+  color: var(--text-main);
   box-shadow: var(--shadow-card);
 }
 
@@ -702,7 +696,14 @@ input[type="text"] {
   padding: 8px 10px;
 }
 
-.app-main > section button {
+textarea::placeholder,
+input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.8;
+}
+
+/* Aturan tombol umum hanya untuk section selain #view-random-group agar layout Random Group tidak tertimpa */
+.app-main > section:not(#view-random-group) button {
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-subtle);
   background-color: var(--bg-muted);
@@ -713,7 +714,7 @@ input[type="text"] {
   transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
-.app-main > section button:hover:not(:disabled) {
+.app-main > section:not(#view-random-group) button:hover:not(:disabled) {
   background-color: var(--bg-soft-accent);
   border-color: var(--border-accent);
 }
@@ -723,12 +724,10 @@ input[type="text"] {
   cursor: not-allowed;
 }
 
-#view-random-group > div,
 #view-auto-pick > div {
   margin-bottom: 14px;
 }
 
-#view-random-group label,
 #view-auto-pick label,
 #view-spin-wheel label,
 #view-converter label {
@@ -748,36 +747,19 @@ input[type="text"] {
   resize: vertical;
 }
 
-#conv-choice-list,
-#conv-choice-list-digital,
-#conv-choice-list-lifestyle,
-#conv-choice-list-technical {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 14px;
+/* Sinkronisasi Dark Mode untuk area hasil / riwayat fitur */
+[data-theme="dark"] #ap-history,
+[data-theme="dark"] #sw-history,
+[data-theme="dark"] #sw-winner-box,
+[data-theme="dark"] #sw-dup-warning {
+  color: var(--text-main);
 }
 
-#conv-choice-wrap [data-conv-choice].is-active-choice {
-  background-color: var(--accent-primary);
-  border-color: var(--accent-primary);
-  color: #ffffff;
-}
-
-.conv-group-label {
-  margin: 14px 0 8px;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--accent-primary);
-}
-
-#conv-calc-box > div {
-  margin-bottom: 12px;
-}
-
-#conv-calc-box input[type="text"] {
-  width: 100%;
-  max-width: 360px;
+[data-theme="dark"] #ap-history > div,
+[data-theme="dark"] #sw-history > div {
+  background-color: var(--bg-muted);
+  border-color: var(--border-subtle);
+  color: var(--text-main);
 }
 
 /* ==========================================================================
@@ -983,22 +965,9 @@ input[type="text"] {
     border-radius: var(--radius-md);
   }
 
-  .app-main > section button {
+  .app-main > section:not(#view-random-group) button {
     width: 100%;
     margin-bottom: 6px;
-  }
-
-  #conv-choice-list button,
-  #conv-choice-list-digital button,
-  #conv-choice-list-lifestyle button,
-  #conv-choice-list-technical button {
-    width: auto;
-    flex: 1 1 calc(50% - 8px);
-    text-align: center;
-  }
-
-  #conv-calc-box input[type="text"] {
-    max-width: 100%;
   }
 }
 
